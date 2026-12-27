@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Space</title>
+<style>
+:root{--bg:#f7f8f7;--surface:#ffffff;--text:#1c2b26;--muted:#43554d;--accent:#176b4d;--accent-text:#ffffff;--border:#d7e0da;--shadow:0 8px 24px rgba(20,50,38,.08)}
+body.dark{--bg:#101714;--surface:#1a2420;--text:#eef5f1;--muted:#c3d2c9;--accent:#7fd1ae;--accent-text:#0d2419;--border:#33443b;--shadow:0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;animation:fadeIn .8s ease both;transition:background .3s ease,color .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:960px;margin:0 auto;padding:24px 20px 48px}
+header{display:flex;justify-content:flex-end;margin-bottom:12px}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:999px;padding:8px 16px}
+button:hover{border-color:var(--accent)}
+.hero{text-align:center;padding:40px 16px 24px}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);margin:0 0 16px;line-height:1.2}
+.intro{max-width:680px;margin:0 auto;color:var(--muted);font-size:1.1rem}
+h2{font-size:1.5rem;margin:40px 0 16px}
+.search{margin:28px auto 0;max-width:520px;text-align:left}
+.search label{display:block;font-weight:600;margin-bottom:8px}
+.search input{width:100%;font:inherit;padding:12px 16px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.search input:focus{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted)}
+.links{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.links a{display:block;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 18px;color:var(--accent);font-weight:600;text-decoration:none}
+.links a:hover{text-decoration:underline}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);text-align:center;color:var(--muted)}
+.hidden{display:none}
+@media (max-width:560px){.wrap{padding:16px 14px 36px}.hero{padding:24px 4px 12px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><button id="themeToggle" type="button" aria-label="Toggle dark and light mode">🌙 Dark mode</button></header>
+<main>
+<section class="hero">
+<h1>السلام عليكم</h1>
+<p class="intro">Welcome to this learning space. A place for learning, exploring open-source software security and developer and AI tools, and building small, useful projects step by step.</p>
+<div class="search">
+<label for="noteSearch">Search notes</label>
+<input id="noteSearch" type="search" placeholder="Type to filter the learning notes" autocomplete="off">
+</div>
+</section>
+<section aria-labelledby="interests-heading">
+<h2 id="interests-heading">Interests</h2>
+<div class="grid">
+<article class="card"><h3>Open-source software security</h3><p>Understanding how open-source software is kept safe, checked, and trusted.</p></article>
+<article class="card"><h3>Developer and AI tools</h3><p>Exploring tools that help people build, test, and improve software.</p></article>
+<article class="card"><h3>Learning by building</h3><p>Trying small projects, one step at a time, and learning from each result.</p></article>
+</div>
+</section>
+<section aria-labelledby="notes-heading">
+<h2 id="notes-heading">Learning notes</h2>
+<div class="grid" id="notesGrid">
+<article class="card note-card"><h3>What is GitHub?</h3><p>A place to store projects and their history, share work, and see every change over time.</p></article>
+<article class="card note-card"><h3>What is a repository?</h3><p>A project's folder on GitHub, holding its files, notes, and history in one place.</p></article>
+<article class="card note-card"><h3>What is two-factor authentication?</h3><p>A second step when signing in, usually a code from an authenticator app, so a password alone is not enough to enter an account.</p></article>
+</div>
+</section>
+<section aria-labelledby="links-heading">
+<h2 id="links-heading">Useful links</h2>
+<ul class="links">
+<li><a href="https://docs.github.com">GitHub Docs</a></li>
+<li><a href="https://skills.github.com">GitHub Skills</a></li>
+<li><a href="https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication">About two-factor authentication</a></li>
+</ul>
+</section>
+</main>
+<footer>Built step by step. More features can be added over time.</footer>
+</div>
+<script>
+var toggle=document.getElementById('themeToggle');
+toggle.addEventListener('click',function(){var dark=document.body.classList.toggle('dark');toggle.textContent=dark?'☀️ Light mode':'🌙 Dark mode';});
+var search=document.getElementById('noteSearch');
+var cards=document.querySelectorAll('.note-card');
+search.addEventListener('input',function(){var query=search.value.trim().toLowerCase();cards.forEach(function(card){var match=card.textContent.toLowerCase().indexOf(query)!==-1;card.classList.toggle('hidden',!match);});});
+</script>
+</body>
+</html>
