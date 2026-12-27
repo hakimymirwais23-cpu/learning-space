@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Small Good Thing — Learning Space</title>
+<style>
+:root{--bg:#f7f5ef;--card:#ffffff;--text:#22312b;--muted:#5c6b63;--accent:#1f7a5c;--border:#dfe5dd}
+body.dark{--bg:#16201c;--card:#1f2c27;--text:#eef4f0;--muted:#b7c4bc;--accent:#5fc9a4;--border:#33463e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;animation:fade .8s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+main{max-width:720px;margin:0 auto;padding:28px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+a{color:var(--accent)}
+button{font:inherit;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:9px 16px}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+body.dark button.primary{color:#0e1a15}
+h1{font-size:2rem;margin:.6em 0 .2em}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;margin:22px 0;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.idea{font-size:1.45rem;line-height:1.45;margin:.2em 0}
+.why{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.done{margin-top:16px;color:var(--accent);font-weight:600;min-height:1.6em}
+footer{color:var(--muted);font-size:.95rem;margin-top:30px}
+</style>
+</head>
+<body>
+<main>
+<div class="top"><a href="./">← Learning Space</a><button id="theme" type="button">Dark mode</button></div>
+<h1>السلام عليكم</h1>
+<p>One small good thing, quietly done, can change a day.</p>
+<section class="card" aria-live="polite">
+<p class="why" id="label">Today's small good thing</p>
+<p class="idea" id="idea"></p>
+<p class="why" id="why"></p>
+<div class="row">
+<button class="primary" id="doneBtn" type="button">Done today ✓</button>
+<button id="another" type="button">Another idea</button>
+</div>
+<p class="done" id="doneMsg"></p>
+</section>
+<p>No account. No showing off. Nothing is sent anywhere — the tick is remembered only in this browser.</p>
+<footer>Built step by step. More features can be added over time.</footer>
+</main>
+<script>
+const ideas=[
+["Call a family member, just to say salam and ask how they are.","A short call can mean more than a long message."],
+["Check on a friend who has been quiet lately.","Sometimes people need to know they are remembered."],
+["Help a neighbour with something small.","Small help, given kindly, builds trust."],
+["Say thank you to someone who helped recently.","Gratitude is good character in simple words."],
+["Clean a shared space without being asked.","Care for shared places is care for people."],
+["Learn one useful thing, slowly and properly.","Honest learning lasts longer than showing off."],
+["Forgive a small mistake, and let it go.","A soft heart is stronger than a hard one."],
+["Give something unused to a person who needs it.","What sits unused can become a blessing elsewhere."],
+["Send a kind message to someone having a hard time.","A few honest words can lift a heavy day."],
+["Make tea or food for someone, if possible.","Sharing food is one of the oldest kindnesses."],
+["Apologise sincerely where an apology is owed.","Honesty repairs what pride breaks."],
+["Spend ten minutes tidying one small corner.","Order outside can bring calm inside."],
+["Read something beneficial for ten minutes.","Good input makes a better mind."],
+["Pray for someone else, quietly.","Good wishes cost nothing and mean much."],
+["Hold a door, give a seat, or let someone go first.","Manners are character made visible."],
+["Write down three things to be grateful for.","Gratitude turns enough into plenty."],
+["Teach someone one small thing, patiently.","Knowledge grows when it is shared."],
+["Check that an elderly person nearby is alright.","Looking after elders is honour."],
+["Keep a promise made today, however small.","Trust is built by kept words."],
+["Speak gently, even when tired or annoyed.","Gentleness is strength under control."],
+["Put litter in a bin, even if it is not yours.","Cleanliness helps everyone who passes."],
+["Encourage a beginner instead of laughing at mistakes.","Everyone was a beginner once."],
+["Save a little money for a good cause.","Small giving, done often, adds up."],
+["Listen fully before answering someone.","Listening is respect."],
+["Visit or message a sick person with kind words.","Kind words are medicine for the heart."],
+["Be honest in a small matter where lying would be easier.","Character shows in small choices."],
+["Share a useful link or note with someone learning.","Help given freely returns in unexpected ways."],
+["Take a short walk and notice something beautiful.","Wonder softens the heart."],
+["Make things easier for the next person.","Leave places and people better than found."],
+["End the day by planning one good thing for tomorrow.","Good intentions make good mornings."]
+];
+const ideaEl=document.getElementById('idea'),whyEl=document.getElementById('why'),label=document.getElementById('label'),doneMsg=document.getElementById('doneMsg');
+const today=new Date();const dayKey=today.getFullYear()+'-'+(today.getMonth()+1)+'-'+today.getDate();
+let index=Math.floor(Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())/86400000)%ideas.length;
+function show(){ideaEl.textContent=ideas[index][0];whyEl.textContent=ideas[index][1];}
+function refreshDone(){doneMsg.textContent=localStorage.getItem('goodThingDone')===dayKey?'Done today. May it be accepted and multiplied.':'';}
+document.getElementById('another').addEventListener('click',()=>{index=(index+1+Math.floor(Math.random()*(ideas.length-1)))%ideas.length;label.textContent='Another small good thing';show();});
+document.getElementById('doneBtn').addEventListener('click',()=>{localStorage.setItem('goodThingDone',dayKey);refreshDone();});
+const themeBtn=document.getElementById('theme');
+function setTheme(dark){document.body.classList.toggle('dark',dark);themeBtn.textContent=dark?'Light mode':'Dark mode';localStorage.setItem('learningSpaceTheme',dark?'dark':'light');}
+themeBtn.addEventListener('click',()=>setTheme(!document.body.classList.contains('dark')));
+setTheme(localStorage.getItem('learningSpaceTheme')==='dark');
+show();refreshDone();
+</script>
+</body>
+</html>
